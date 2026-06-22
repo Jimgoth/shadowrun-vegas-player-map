@@ -1,0 +1,15 @@
+{
+"type": "FeatureCollection",
+"name": "player_pins",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{"type":"Feature","properties":{"fid":1,"name":"Pahrump Glasswords","pin_type":"Mana Hotspot / Hometown","visibility":"Player Known","notes":"Tinker-rigger hometown; desert anomaly tourism, broken drones, spirit weirdness, roadside repair culture."},"geometry":{"type":"Point","coordinates":[-115.978821057015054,36.191012490663013]}},
+{"type":"Feature","properties":{"fid":2,"name":"Beatty Junction Sun Village","pin_type":"Tribal Village / Sun Shaman Origin","visibility":"Player Known","notes":"Rural desert village near Death Valley tied to sun-aspected shamanic traditions, healing rites, desert spirits, and survival outside Vegas corporate control."},"geometry":{"type":"Point","coordinates":[-116.760339952704825,36.904769771774134]}},
+{"type":"Feature","properties":{"fid":3,"name":"Edge's Private Barn","pin_type":"Player Home","visibility":"Player Known","notes":"Facility, private, aviation workshop"},"geometry":{"type":"Point","coordinates":[-115.135794835032598,36.021144039203385]}},
+{"type":"Feature","properties":{"fid":4,"name":"Edges Home","pin_type":"Player Home","visibility":"Player Known","notes":"Medium Lifestyle "},"geometry":{"type":"Point","coordinates":[-115.134502789704783,36.021283183940618]}},
+{"type":"Feature","properties":{"fid":5,"name":"Solaire Home","pin_type":"Player Home","visibility":"Player Known","notes":"Permanent Low Lifestyle Apt #237"},"geometry":{"type":"Point","coordinates":[-115.239997588523948,36.245465841941538]}},
+{"type":"Feature","properties":{"fid":6,"name":"Torbek Home","pin_type":"Player Home","visibility":"Player Known","notes":"Medium Lifestyle 2 story house"},"geometry":{"type":"Point","coordinates":[-115.074029450773494,36.141778140578957]}},
+{"type":"Feature","properties":{"fid":7,"name":"Juniper Home","pin_type":"Player Home","visibility":"Player Known","notes":"Medium Lifestyle w/Facility"},"geometry":{"type":"Point","coordinates":[-115.217631687030291,36.17933453157233]}},
+{"type":"Feature","properties":{"fid":8,"name":"Torbek","pin_type":"Player Home","visibility":"Player Known","notes":"Permanent Low Lifestyle small home"},"geometry":{"type":"Point","coordinates":[-115.342772245718962,36.176439568004426]}}
+]
+}

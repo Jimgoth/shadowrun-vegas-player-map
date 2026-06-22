@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Shadowrun Las Vegas Player Map</title>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Leaflet CSS -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+  />
+
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: #000;
+      font-family: Arial, sans-serif;
+    }
+
+    #map {
+      height: 100%;
+      width: 100%;
+    }
+
+    .popup-title {
+      font-weight: bold;
+      font-size: 1.1em;
+      margin-bottom: 4px;
+    }
+
+    .popup-type {
+      font-style: italic;
+      margin-bottom: 6px;
+    }
+
+    .map-panel {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 9999;
+      background: rgba(10, 10, 10, 0.88);
+      color: #f2f2f2;
+      padding: 12px 14px;
+      border: 1px solid rgba(255, 0, 0, 0.75);
+      border-radius: 4px;
+      min-width: 220px;
+      box-shadow: 0 0 14px rgba(255, 0, 0, 0.35);
+      pointer-events: none;
+    }
+
+    .map-title {
+      font-weight: bold;
+      font-size: 16px;
+      margin-bottom: 2px;
+      letter-spacing: 0.5px;
+    }
+
+    .map-subtitle {
+      font-size: 12px;
+      color: #bbbbbb;
+      margin-bottom: 10px;
+    }
+
+    .legend-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+    }
+
+    .legend-line.security {
+      display: inline-block;
+      width: 34px;
+      border-top: 3px dashed #d00000;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="map"></div>
+
+  <div class="map-panel">
+    <div class="map-title">Las Vegas Metroplex</div>
+    <div class="map-subtitle">Player Known Locations</div>
+    <div class="legend-row">
+      <span class="legend-line security"></span>
+      <span>Vegas Security Perimeter</span>
+    </div>
+  </div>
+
+  <!-- Leaflet JS -->
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
+  </script>
+
+  <script>
+    const map = L.map('map').setView([36.1716, -115.1391], 9);
+
+    // Dark map background
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+      maxZoom: 20,
+      attribution: '&copy; OpenStreetMap contributors &copy; CARTO'
+    }).addTo(map);
+
+    // This group is used only to calculate the starting map view.
+    const visiblePlayerLayers = L.featureGroup().addTo(map);
+
+    // This keeps the map from trying to fit bounds before both files load.
+    let districtLoaded = false;
+    let pinsLoaded = false;
+
+    function fitMapWhenReady() {
+      if (districtLoaded && pinsLoaded && visiblePlayerLayers.getBounds().isValid()) {
+        map.fitBounds(visiblePlayerLayers.getBounds(), {
+          padding: [60, 60]
+        });
+      }
+    }
+
+    // Security perimeter / district control zone
+    fetch('data/district_control_zones.geojson')
+      .then(response => response.json())
+      .then(data => {
+        const districtLayer = L.geoJSON(data, {
+          style: function(feature) {
+            return {
+              color: '#d00000',
+              weight: 3,
+              opacity: 0.9,
+              fillColor: '#d00000',
+              fillOpacity: 0.04,
+              dashArray: '8, 6'
+            };
+          },
+          onEachFeature: function(feature, layer) {
+            const props = feature.properties || {};
+            const name = props.name || props.Name || 'Las Vegas Security Perimeter';
+
+            layer.bindPopup(`
+              <div class="popup-title">${name}</div>
+              <div>Recognized secure perimeter of Las Vegas proper.</div>
+            `);
+          }
+        }).addTo(map);
+
+        visiblePlayerLayers.addLayer(districtLayer);
+        districtLoaded = true;
+        fitMapWhenReady();
+      });
+
+    // Player-known pins
+    fetch('data/player_pins.geojson')
+      .then(response => response.json())
+      .then(data => {
+        const pinsLayer = L.geoJSON(data, {
+          pointToLayer: function(feature, latlng) {
+            return L.marker(latlng);
+          },
+          onEachFeature: function(feature, layer) {
+            const props = feature.properties || {};
+
+            const name = props.name || 'Unknown Location';
+            const type = props.pin_type || '';
+            const notes = props.notes || '';
+
+            const popupContent = `
+              <div class="popup-title">${name}</div>
+              <div class="popup-type">${type}</div>
+              <div>${notes}</div>
+            `;
+
+            layer.bindPopup(popupContent);
+          }
+        }).addTo(map);
+
+        visiblePlayerLayers.addLayer(pinsLayer);
+        pinsLoaded = true;
+        fitMapWhenReady();
+      });
+  </script>
+</body>
+</html>
